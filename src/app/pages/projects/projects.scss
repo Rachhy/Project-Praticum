@@ -1,0 +1,64 @@
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a96e, #e8c97a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.project-card {
+  background: rgba(13,18,38,0.85);
+  border: 1px solid rgba(201,169,110,0.13);
+  border-radius: 18px;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  &:hover {
+    border-color: rgba(201,169,110,0.3);
+    box-shadow: 0 0 35px rgba(201,169,110,0.1), 0 16px 45px rgba(0,0,0,0.4);
+    transform: translateY(-5px);
+    &::before { opacity: 1; }
+  }
+}
+
+.card-top-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #7c3aed, #c9a96e);
+}
+
+.stat-bar-card {
+  background: rgba(13,18,38,0.85);
+  border: 1px solid rgba(201,169,110,0.12);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: #c9a96e; line-height: 1; }
+  .stat-lbl { font-size: 0.72rem; color: rgba(121,134,168,0.75); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 500; margin-bottom: 2px; }
+  .stat-icon { font-size: 1.8rem; opacity: 0.3; color: #c9a96e; }
+}
+
+.empty-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.08);
+  border: 1px solid rgba(201,169,110,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+  i { font-size: 1.8rem; color: rgba(201,169,110,0.4); }
+}

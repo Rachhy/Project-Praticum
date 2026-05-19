@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<div class="container py-4 page-container">
+
+  <!-- Header -->
+  <div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-3 anim-up">
+    <div>
+      <p class="section-eyebrow mb-1">TechNova Platform</p>
+      <h2 class="mb-0">Competition Dashboard</h2>
+      <p class="text-muted small mt-1 mb-0">Browse active challenges and submit your project.</p>
+    </div>
+    <div class="search-group">
+      <div class="input-group" style="min-width:260px;">
+        <span class="input-group-text"><i class="bi bi-search" style="color: rgba(201,169,110,0.7);"></i></span>
+        <input type="text" class="form-control" placeholder="Search competitions..." [(ngModel)]="searchTerm"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row mb-4 g-3">
+    <div class="col-6 col-md-3 anim-up d1">
+      <div class="stat-bar-card">
+        <div>
+          <div class="stat-label mb-1">Total Competitions</div>
+          <div class="stat-num">{{ competitionList.length }}</div>
+        </div>
+        <i class="bi bi-trophy stat-icon"></i>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 anim-up d2">
+      <div class="stat-bar-card">
+        <div>
+          <div class="stat-label mb-1">Platform Status</div>
+          <div class="stat-num" style="font-size:1.4rem; color:#4ade80;">Live</div>
+        </div>
+        <i class="bi bi-check-circle stat-icon" style="color:#4ade80;"></i>
+      </div>
+    </div>
+  </div>
+
+  <hr class="mb-4">
+
+  <!-- Cards grid -->
+  <div class="row g-4">
+
+    @if (filteredCompetitions.length === 0) {
+      <div class="col-12 text-center py-5">
+        <div class="empty-icon mb-3"><i class="bi bi-folder2-open"></i></div>
+        <p class="text-muted fw-semibold mt-2 mb-0">No competitions found. Check back later!</p>
+      </div>
+    }
+
+    @for (item of filteredCompetitions; track item.id) {
+    <div class="col-12 col-md-6 col-lg-4 anim-up">
+      <div class="comp-card card border-0 h-100">
+        <div class="card-body p-4 d-flex flex-column">
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge bg-primary-subtle">Active</span>
+            <span class="small text-muted"><i class="bi bi-calendar-event me-1"></i>{{ item.startDate | date }}</span>
+          </div>
+
+          <h5 class="fw-bold mb-2" style="color:#e4e6f0;">{{ item.title }}</h5>
+          <p class="text-muted small mb-3 flex-grow-1" style="line-height:1.65;">
+            {{ item.description || 'No description provided for this competition.' }}
+          </p>
+
+          <hr style="border-color:rgba(201,169,110,0.12);" class="mb-3 mt-0">
+
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <span class="small text-muted fw-semibold">ID: #{{ item.id }}</span>
+            <button [routerLink]="['/submit-project', item.id]" class="btn btn-sm submit-btn text-white px-3">
+              Submit <i class="bi bi-arrow-right-short ms-1"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    }
+
+  </div>
+</div>

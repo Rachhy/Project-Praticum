@@ -1,0 +1,95 @@
+.page-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.1);
+  margin-bottom: 2rem;
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #c9a96e, #e8c97a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.stat-bar-card {
+  background: var(--luxe-surface-2);
+  border: 1px solid rgba(201, 169, 110, 0.12);
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(201, 169, 110, 0.28);
+    box-shadow: 0 0 25px rgba(201, 169, 110, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #c9a96e;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(121,134,168,0.75); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 500; }
+  .stat-icon  { font-size: 2rem; opacity: 0.35; color: #c9a96e; }
+}
+
+// Competition cards
+.comp-card {
+  background: var(--luxe-surface);
+  border: 1px solid rgba(201, 169, 110, 0.13);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &:hover {
+    border-color: rgba(201,169,110,0.3);
+    box-shadow: 0 0 30px rgba(201,169,110,0.1), 0 12px 35px rgba(0,0,0,0.35);
+    transform: translateY(-4px);
+    &::before { opacity: 1; }
+  }
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #7c3aed, #c9a96e) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+
+  &:hover { opacity: 0.88 !important; transform: translateY(-2px) !important; }
+}
+
+// Search input override
+.search-group {
+  .input-group-text { border-radius: 12px 0 0 12px !important; }
+  .form-control { border-radius: 0 12px 12px 0 !important; }
+}
+
+.empty-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.08);
+  border: 1px solid rgba(201,169,110,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+  i { font-size: 1.8rem; color: rgba(201,169,110,0.4); }
+}

@@ -1,0 +1,59 @@
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a96e, #e8c97a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card {
+  border-radius: 16px !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(201,169,110,0.25) !important;
+    box-shadow: 0 0 25px rgba(201,169,110,0.08), 0 10px 30px rgba(0,0,0,0.3) !important;
+  }
+}
+
+.table-responsive {
+  max-height: 420px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 2px; }
+}
+
+.btn-group .btn {
+  border-radius: 8px !important;
+  margin: 0 2px;
+  transition: all 0.2s ease;
+}
+
+.edit-mode-header {
+  background: linear-gradient(135deg, rgba(201,169,110,0.12), rgba(201,169,110,0.05));
+  border-bottom: 1px solid rgba(201,169,110,0.15) !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  h5 { color: #c9a96e; }
+}
+
+.save-competition-btn {
+  background: linear-gradient(135deg, #7c3aed, #c9a96e);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: white;
+
+  &:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(124,58,237,0.3); color: white; }
+}
+
+.no-data-row td {
+  padding: 2.5rem;
+  text-align: center;
+  color: rgba(121,134,168,0.7);
+}

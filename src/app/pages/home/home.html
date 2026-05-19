@@ -1,0 +1,160 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <div class="container d-flex justify-content-center position-relative" style="z-index:2;">
+    <div class="col-lg-9 col-xl-7 text-center">
+      <div class="hero-glass anim-up">
+        <span class="badge-gold mb-3 d-inline-block anim-up d1">Annual Event 2026</span>
+        <h1 class="hero-title anim-up d2">College Project <span class="text-shimmer">Competition</span></h1>
+        <p class="hero-sub anim-up d3">Showcase innovation, build your portfolio, and win prestigious recognition. Open to all undergraduate and graduate students.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap anim-up d4">
+          <a routerLink="/dashboard" class="btn-luxe btn-hero px-4 py-3">
+            <i class="bi bi-rocket-takeoff me-2"></i>Explore Competitions
+          </a>
+          <a routerLink="/about" class="btn-luxe-outline btn-hero px-4 py-3">
+            <i class="bi bi-info-circle me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ───────────────────────────────────── -->
+<section class="stats-strip py-4">
+  <div class="container">
+    <div class="row g-3 justify-content-center text-center">
+      <div class="col-6 col-md-3 anim-up d1">
+        <div class="stat-item">
+          <div class="stat-val">500+</div>
+          <div class="stat-lbl">Students</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 anim-up d2">
+        <div class="stat-item">
+          <div class="stat-val">50+</div>
+          <div class="stat-lbl">Projects</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 anim-up d3">
+        <div class="stat-item">
+          <div class="stat-val">3</div>
+          <div class="stat-lbl">Tracks</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 anim-up d4">
+        <div class="stat-item">
+          <div class="stat-val">12+</div>
+          <div class="stat-lbl">Competitions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRACKS ────────────────────────────────────────── -->
+<section class="py-5" id="tracks">
+  <div class="container py-4">
+    <div class="text-center mb-5 anim-up">
+      <p class="section-eyebrow mb-2">Categories</p>
+      <h2 class="section-title">Competition <span class="text-gold">Tracks</span></h2>
+      <div class="gold-line mx-auto mt-3" style="width:55px;"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 anim-up d1">
+        <div class="track-card h-100 p-4">
+          <div class="track-icon mb-4"><i class="bi bi-laptop"></i></div>
+          <h5 class="fw-bold mb-2">Software &amp; Web</h5>
+          <p class="text-muted small mb-0" style="line-height:1.7;">Web applications, mobile apps, software tools, and data science projects.</p>
+        </div>
+      </div>
+      <div class="col-md-4 anim-up d2">
+        <div class="track-card h-100 p-4">
+          <div class="track-icon mb-4"><i class="bi bi-cpu"></i></div>
+          <h5 class="fw-bold mb-2">Hardware &amp; IoT</h5>
+          <p class="text-muted small mb-0" style="line-height:1.7;">Robotics, embedded systems, smart devices, and engineering prototypes.</p>
+        </div>
+      </div>
+      <div class="col-md-4 anim-up d3">
+        <div class="track-card h-100 p-4">
+          <div class="track-icon mb-4"><i class="bi bi-palette"></i></div>
+          <h5 class="fw-bold mb-2">Design &amp; UX</h5>
+          <p class="text-muted small mb-0" style="line-height:1.7;">UI/UX case studies, graphic design portfolios, and interactive media.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED COMPETITIONS ─────────────────────────── -->
+<section class="py-5 section-dark" id="competitions">
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
+      <div class="anim-left">
+        <p class="section-eyebrow mb-2">Explore</p>
+        <h2 class="section-title mb-0">Featured <span class="text-gold">Competitions</span></h2>
+        <div class="gold-line mt-3" style="width:55px;"></div>
+      </div>
+      <a routerLink="/dashboard" class="btn-luxe-outline px-4 py-2 text-decoration-none anim-right" style="font-size:0.875rem;">
+        View All <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      @for(item of gridList; track item.id){
+        <div class="col-12 col-md-6 col-lg-4 anim-up d{{$index < 6 ? $index + 1 : 6}}">
+          <div class="luxe-card comp-card h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="fw-bold mb-0 flex-grow-1 pe-3" style="line-height:1.4;">{{item.title}}</h5>
+              <span class="badge bg-danger-subtle">{{item.status}}</span>
+            </div>
+            <p class="text-muted small flex-grow-1 mb-4" style="line-height:1.7;">{{item.description}}</p>
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <span class="comp-pill"><i class="bi bi-calendar-event me-1"></i>Ends: {{item.endDate | date:'MMM dd, yyyy'}}</span>
+              <span class="comp-pill-green"><i class="bi bi-people-fill me-1"></i>Open</span>
+            </div>
+            <a [routerLink]="['/submit-project', item.id]" class="btn-luxe text-decoration-none text-center py-2 rounded-pill fw-bold" style="font-size:0.875rem;">
+              Submit Project <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      }
+
+      @if(gridList.length === 0) {
+        <div class="col-12 text-center py-5 anim-up">
+          <div class="empty-state mx-auto mb-4">
+            <i class="bi bi-folder2-open"></i>
+          </div>
+          <p class="fw-bold mb-1">No active competitions found.</p>
+          <span class="text-muted small">Check back later or create one!</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────── -->
+<section class="cta-section py-5 text-center">
+  <div class="cta-orb cta-orb-1"></div>
+  <div class="cta-orb cta-orb-2"></div>
+  <div class="container py-5 position-relative" style="z-index:2;">
+    <h2 class="cta-title anim-up">Ready to compete?</h2>
+    <p class="cta-sub anim-up d1">Gather your team, build something extraordinary, and make your mark.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap anim-up d2">
+      <a routerLink="/register" class="btn-luxe px-5 py-3 text-decoration-none fw-bold">Register Your Team</a>
+      <a routerLink="/about"    class="btn-luxe-outline px-5 py-3 text-decoration-none fw-bold">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer class="luxe-footer text-center py-4">
+  <p class="mb-0 small" style="color: rgba(201,169,110,0.45); letter-spacing: 0.05em;">
+    &copy; 2026 TechNova · College Project Competition · All Rights Reserved
+  </p>
+</footer>

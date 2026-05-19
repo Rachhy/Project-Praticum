@@ -1,0 +1,189 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<div class="container-fluid mt-5">
+
+  <div class="row g-4">
+    <!-- Left: Competition Table -->
+    <div class="col-12 col-lg-7">
+      <div class="card border-0 shadow-sm rounded-3 h-100">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">Active Competitions</h5>
+            <div class="input-group input-group-sm w-50">
+              <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" class="form-control bg-light border-start-0" placeholder="Search competitions..." [(ngModel)]="searchTerm">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body px-4">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light text-secondary small">
+                <tr>
+                  <th class="border-0">#</th>
+                  <th class="border-0">TITLE</th>
+                  <th class="border-0">DATES</th>
+                  <th class="border-0 text-center">STATUS</th>
+                  <th class="border-0 text-center">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (filteredList.length === 0) {
+                  <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                      <i class="bi bi-folder2-open fs-3 d-block mb-2"></i>
+                      No competitions found.
+                    </td>
+                  </tr>
+                }
+                @for (item of filteredList; track item.id) {
+                  <tr>
+                    <td class="fw-bold text-secondary">{{ $index + 1 }}</td>
+                    <td>
+                      <div class="fw-bold text-dark">{{ item.title }}</div>
+                      <div class="text-muted small text-truncate" style="max-width: 200px;">{{ item.description }}</div>
+                    </td>
+                    <td class="small text-muted">
+                      <div><i class="bi bi-calendar-event me-1"></i>{{ item.startDate | date:'dd-MM-yyyy' }}</div>
+                      <div><i class="bi bi-calendar-check me-1"></i>{{ item.endDate | date:'dd-MM-yyyy' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-success-subtle text-success px-2 py-1">{{ item.status }}</span>
+                    </td>
+                    <td class="text-center">
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary border-0" title="Edit" (click)="onEdit(item)"><i class="bi bi-pencil-square"></i></button>
+                        <button class="btn btn-outline-danger border-0" title="Delete" (click)="onDelete(item.id)"><i class="bi bi-trash3"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Create / Edit Form -->
+    <div class="col-12 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+          @if (isEditing) {
+            <h5 class="fw-bold mb-0 text-warning"><i class="bi bi-pencil-fill me-2"></i>Edit Competition</h5>
+          } @else {
+            <h5 class="fw-bold mb-0">Manage Competition</h5>
+          }
+          <p class="text-muted small mb-0">Fill out details to save a competition.</p>
+        </div>
+
+        <div class="card-body px-4 pt-3">
+
+          <!-- CREATE form -->
+          @if (!isEditing) {
+            <form (ngSubmit)="onSave()">
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">COMPETITION TITLE</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-type"></i></span>
+                  <input type="text" [(ngModel)]="newObj.title" name="title" class="form-control" placeholder="Enter title" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">DESCRIPTION</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="newObj.description" name="description" placeholder="Enter a brief summary..."></textarea>
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label small fw-bold text-secondary">START DATE</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-calendar2-plus"></i></span>
+                    <input type="date" [(ngModel)]="newObj.startDate" name="startDate" class="form-control">
+                  </div>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="form-label small fw-bold text-secondary">END DATE</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-calendar2-check"></i></span>
+                    <input type="date" [(ngModel)]="newObj.endDate" name="endDate" class="form-control">
+                  </div>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label small fw-bold text-secondary">STATUS</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-flag"></i></span>
+                  <select [(ngModel)]="newObj.status" name="status" class="form-select">
+                    <option value="" disabled selected>Select status</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+              <hr class="text-muted mb-4">
+              <div class="d-flex justify-content-end gap-2 mb-2">
+                <button type="button" class="btn btn-light px-4" (click)="onClear()">Clear</button>
+                <button type="submit" class="btn btn-primary px-4" style="background: linear-gradient(135deg, rgb(24,157,209), rgb(214,47,214)); border: none;">
+                  Save Competition
+                </button>
+              </div>
+            </form>
+          }
+
+          <!-- EDIT form -->
+          @if (isEditing) {
+            <form (ngSubmit)="onUpdate()">
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">COMPETITION TITLE</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-type"></i></span>
+                  <input type="text" [(ngModel)]="editObj.title" name="editTitle" class="form-control" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-secondary">DESCRIPTION</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="editObj.description" name="editDescription"></textarea>
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label small fw-bold text-secondary">START DATE</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-calendar2-plus"></i></span>
+                    <input type="date" [(ngModel)]="editObj.startDate" name="editStartDate" class="form-control">
+                  </div>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="form-label small fw-bold text-secondary">END DATE</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-calendar2-check"></i></span>
+                    <input type="date" [(ngModel)]="editObj.endDate" name="editEndDate" class="form-control">
+                  </div>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label small fw-bold text-secondary">STATUS</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-flag"></i></span>
+                  <select [(ngModel)]="editObj.status" name="editStatus" class="form-select">
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </div>
+              </div>
+              <hr class="text-muted mb-4">
+              <div class="d-flex justify-content-end gap-2 mb-2">
+                <button type="button" class="btn btn-light px-4" (click)="onCancelEdit()">Cancel</button>
+                <button type="submit" class="btn btn-warning px-4 fw-bold">
+                  <i class="bi bi-save me-2"></i>Update
+                </button>
+              </div>
+            </form>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

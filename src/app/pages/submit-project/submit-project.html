@@ -1,0 +1,195 @@
+<div class="container py-4 mt-4">
+  <div class="mb-4">
+    <nav style="--bs-breadcrumb-divider: '›';" aria-label="breadcrumb">
+      <ol class="breadcrumb bg-white px-3 py-2 rounded-pill shadow-sm d-inline-flex">
+        <li class="breadcrumb-item"><a routerLink="/dashboard" class="text-decoration-none text-primary fw-bold small">Dashboard</a></li>
+        <li class="breadcrumb-item active small text-secondary fw-semibold" aria-current="page">Submit Project</li>
+      </ol>
+    </nav>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert alert-success alert-dismissible rounded-3 mb-4" role="alert">
+      <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+    </div>
+  }
+  @if (errorMessage) {
+    <div class="alert alert-danger alert-dismissible rounded-3 mb-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    </div>
+  }
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 glass-card">
+        <div class="card-gradient-accent"></div>
+
+        <div class="card-body p-4 p-md-5">
+          <div class="mb-4">
+            <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill small fw-bold mb-2">PORTFOLIO PORTAL</span>
+            <h3 class="fw-bold text-dark mb-1">Submit Your Project</h3>
+            <p class="text-muted small">Fill out the details below to lock in your entry.</p>
+          </div>
+
+          <form #projectSubmissionForm="ngForm">
+
+            <div class="mb-4 form-group-custom">
+              <label class="form-label fw-bold text-secondary small mb-2">Selected Competition</label>
+              <select class="form-select text-muted" [(ngModel)]="projectObj.competitionId" name="competitionId">
+                <option [value]="competitoinData.id" selected>{{ competitoinData.title || 'Loading...' }}</option>
+              </select>
+            </div>
+
+            <div class="mb-4 form-group-custom">
+              <label class="form-label fw-bold text-secondary small mb-2">Project Title <span class="text-danger">*</span></label>
+              <input type="text" [(ngModel)]="projectObj.projectTitle" name="projectTitle" class="form-control" placeholder="Enter your project title" required>
+            </div>
+
+            <div class="mb-4 form-group-custom">
+              <label class="form-label fw-bold text-secondary small mb-2">Project Description</label>
+              <textarea class="form-control" [(ngModel)]="projectObj.description" name="description" rows="5" placeholder="Describe your project in detail..."></textarea>
+              <div class="text-muted mt-2 d-flex align-items-center" style="font-size: 0.75rem;">
+                <i class="bi bi-info-circle me-1 text-primary"></i> Explain the problem your project solves, your approach, and the technologies used.
+              </div>
+            </div>
+
+            <div class="mb-4 form-group-custom">
+              <label class="form-label fw-bold text-secondary small mb-2">GitHub / Repository Link</label>
+              <input type="url" [(ngModel)]="projectObj.githubLink" name="githubLink" class="form-control" placeholder="https://github.com/your-repo">
+              <div class="text-muted mt-2 d-flex align-items-center" style="font-size: 0.75rem;">
+                <i class="bi bi-github me-1 text-primary"></i> Link to your GitHub, GitLab, or other repository
+              </div>
+            </div>
+
+            <div class="mb-4 form-group-custom">
+              <label class="form-label fw-bold text-secondary small mb-2">Submission Date</label>
+              <input type="date" [(ngModel)]="projectObj.submissionDate" name="submissionDate" class="form-control">
+            </div>
+
+            <!-- Team Members -->
+            <div class="mb-4">
+              <label class="form-label fw-bold text-secondary small mb-2">Team Members</label>
+
+              @for (member of projectObj.teamMembers; track $index) {
+                <div class="row g-2 mb-2 align-items-center">
+                  <div class="col-md-5">
+                    <input type="text" class="form-control" [value]="member.name" disabled>
+                  </div>
+                  <div class="col-md-5">
+                    <input type="email" class="form-control" [value]="member.email" disabled>
+                  </div>
+                  <div class="col-md-2">
+                    <button type="button" class="btn btn-outline-danger w-100 py-2 border-0 rounded-3 delete-btn-custom" (click)="removeTeamMember($index)">
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              <div class="row g-2 mb-2 align-items-center">
+                <div class="col-md-5">
+                  <input type="text" class="form-control" placeholder="Member name" [(ngModel)]="newMemberName" name="newMemberName">
+                </div>
+                <div class="col-md-5">
+                  <input type="email" class="form-control" placeholder="Member email" [(ngModel)]="newMemberEmail" name="newMemberEmail">
+                </div>
+                <div class="col-md-2">
+                  <button type="button" class="btn btn-action-secondary w-100 py-2 rounded-3" (click)="addTeamMember()">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-muted mt-1 d-flex align-items-center" style="font-size: 0.75rem;">
+                <i class="bi bi-people-fill me-1 text-primary"></i>
+                {{ projectObj.teamMembers.length }} team member(s) added
+              </div>
+            </div>
+
+            <hr class="my-4 text-muted opacity-25">
+
+            <div class="d-flex justify-content-end gap-2 flex-wrap">
+              <button type="button" class="btn btn-light px-4 rounded-pill fw-bold text-secondary btn-cancel-custom" routerLink="/dashboard">Cancel</button>
+
+              <button type="button" class="btn btn-outline-secondary px-4 rounded-pill fw-bold" (click)="onSaveDraft()">
+                <i class="bi bi-floppy me-2"></i> Save as Draft
+              </button>
+
+              <button type="button" (click)="onSave()" class="btn btn-primary px-4 rounded-pill fw-bold btn-submit-custom" [disabled]="isLoading">
+                @if (isLoading) {
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                } @else {
+                  <i class="bi bi-upload me-2"></i>
+                }
+                Submit Project
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="sticky-top" style="top: 2rem;">
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 glass-card">
+          <div class="card-body p-4">
+            <h5 class="fw-bold text-dark mb-4 d-flex align-items-center">
+              <i class="bi bi-shield-check text-primary me-2 fs-4"></i> Submission Guidelines
+            </h5>
+            <div class="d-flex mb-3 align-items-start">
+              <i class="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+              <p class="mb-0 small text-muted fw-semibold">Ensure your project adheres to the competition requirements</p>
+            </div>
+            <div class="d-flex mb-3 align-items-start">
+              <i class="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+              <p class="mb-0 small text-muted fw-semibold">Include a detailed description of your project</p>
+            </div>
+            <div class="d-flex align-items-start">
+              <i class="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+              <p class="mb-0 small text-muted fw-semibold">List all team members who contributed</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 glass-card overflow-hidden">
+          <div class="card-gradient-accent bg-warning"></div>
+          <div class="card-body p-4">
+            <h5 class="fw-bold text-dark mb-3 d-flex align-items-center">
+              <i class="bi bi-trophy text-warning me-2 fs-4"></i> Selected Competition
+            </h5>
+
+            @if (!isLoading && competitoinData && competitoinData.title) {
+              <h6 class="fw-bold text-primary mb-1">{{ competitoinData.title }}</h6>
+              <div class="d-inline-flex align-items-center bg-danger-subtle text-danger px-2 py-1 rounded-pill mb-3" style="font-size: 0.75rem;">
+                <i class="bi bi-hourglass-split me-1"></i>
+                <span class="fw-bold">{{ competitoinData.status }}</span>
+              </div>
+              <div class="desc-box p-3 rounded-3 bg-light mb-3">
+                <small class="text-secondary fw-bold d-block mb-1">COMPETITION DESCRIPTION</small>
+                <p class="text-muted mb-0" style="font-size: 0.85rem; line-height: 1.4;">
+                  {{ competitoinData.description || 'No description provided for this event.' }}
+                </p>
+              </div>
+              <div class="text-muted d-flex align-items-center" style="font-size: 0.85rem;">
+                <i class="bi bi-calendar-event me-2 text-primary"></i>
+                <span class="fw-semibold">Deadline: {{ competitoinData.endDate | date:'MMM dd, yyyy' }}</span>
+              </div>
+            } @else if (!isLoading) {
+              <div class="text-center py-3">
+                <i class="bi bi-exclamation-triangle text-warning fs-3 mb-2"></i>
+                <p class="text-muted small mb-0 fw-semibold">Competition not found or invalid ID.</p>
+              </div>
+            } @else {
+              <div class="text-center py-3">
+                <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
+                <p class="text-muted small mb-0 fw-semibold">Loading competition details...</p>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
